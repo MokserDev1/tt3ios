@@ -49,23 +49,28 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY=""
 
-      - name: Package OriginalGame.tipa for TrollStore
+      - name: Package OriginalGame.tipa and OriginalGame.ipa
         run: |
           chmod +x scripts/build_tipa.sh
           ./scripts/build_tipa.sh build/Build/Products/Release-iphoneos/OriginalGame.app OriginalGame.tipa
+          cp OriginalGame.tipa OriginalGame.ipa
 
-      - name: Upload OriginalGame.tipa artifact
+      - name: Upload OriginalGame artifacts
         uses: actions/upload-artifact@v4
         with:
           name: OriginalGame-tipa
-          path: OriginalGame.tipa
+          path: |
+            OriginalGame.tipa
+            OriginalGame.ipa
           if-no-files-found: error
 
-      - name: Publish direct OriginalGame.tipa to GitHub Releases
+      - name: Publish direct OriginalGame.tipa and OriginalGame.ipa to GitHub Releases
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest-tipa
-          name: Talking Tom 3 iOS (TrollStore TIPA)
-          files: OriginalGame.tipa
+          name: Talking Tom 3 iOS (IPA & TIPA)
+          files: |
+            OriginalGame.tipa
+            OriginalGame.ipa
           overwrite: true
