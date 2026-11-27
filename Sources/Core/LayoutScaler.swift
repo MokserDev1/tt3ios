@@ -1,6 +1,6 @@
 import UIKit
 
-final class StageViewController: UIViewController {
+class StageViewController: UIViewController {
     let stageView = UIView()
     let baseWidth: CGFloat = 480
     let baseHeight: CGFloat = 800
