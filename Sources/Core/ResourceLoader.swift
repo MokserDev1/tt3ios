@@ -15,6 +15,12 @@ final class ResourceLoader {
 
     func assetURL(relativePath: String) -> URL? {
         let clean = relativePath.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        if let resURL = Bundle.main.resourceURL {
+            let direct = resURL.appendingPathComponent("assets").appendingPathComponent(clean)
+            if FileManager.default.fileExists(atPath: direct.path) {
+                return direct
+            }
+        }
         let ns = clean as NSString
         let dir = ns.deletingLastPathComponent
         let file = ns.lastPathComponent
