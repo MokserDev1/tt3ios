@@ -7,6 +7,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-and-test:
     runs-on: macos-15
@@ -57,3 +60,12 @@ jobs:
           name: OriginalGame-tipa
           path: OriginalGame.tipa
           if-no-files-found: error
+
+      - name: Publish direct OriginalGame.tipa to GitHub Releases
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-tipa
+          name: Talking Tom 3 iOS (TrollStore TIPA)
+          files: OriginalGame.tipa
+          overwrite: true
