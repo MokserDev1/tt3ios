@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ControlConfig>
+	<items>
+		<Item>
+			<resName>imgs/default_speak/speak_000</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/default_speak/speak_001</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/default_speak/speak_002</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/default_speak/speak_003</resName>
+			<duration>100</duration>
+		</Item>
+	</items>
+</ControlConfig>

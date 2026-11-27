@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ControlConfig>
+	<items>
+		<Item>
+			<resName>imgs/default_listen/listen_0000</resName>
+			<duration>100</duration>
+		</Item>
+	</items>
+</ControlConfig>

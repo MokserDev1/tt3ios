@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ControlConfig>
+	<items>
+		<Item>
+			<resName>imgs/default_touch_tummy/touch_tummy_000</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/default_touch_tummy/touch_tummy_001</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/default_touch_tummy/touch_tummy_002</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/default_touch_tummy/touch_tummy_003</resName>
+			<duration>100</duration>
+		</Item>
+	</items>
+</ControlConfig>

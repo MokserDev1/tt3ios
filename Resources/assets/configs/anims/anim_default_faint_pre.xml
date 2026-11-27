@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ControlConfig>
+	<items>
+		<Item>
+			<resName>imgs/default_faint/faint_001</resName>
+			<duration>100</duration>
+			<isUncontrollable>true</isUncontrollable>
+		</Item>
+		<Item>
+			<resName>imgs/default_faint/faint_002</resName>
+			<duration>100</duration>
+			<audioResName>audios/default_fall</audioResName>
+		</Item>
+		<Item>
+			<resName>imgs/default_faint/faint_003</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/default_faint/faint_004</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/default_faint/faint_005</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/default_faint/faint_006</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/default_faint/faint_007</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/default_faint/faint_008</resName>
+			<duration>100</duration>
+		</Item>
+	</items>
+</ControlConfig>

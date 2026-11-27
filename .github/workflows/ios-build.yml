@@ -1,0 +1,63 @@
+name: Build iOS TrollStore TIPA
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen and ldid
+        run: |
+          brew install xcodegen ldid
+
+      - name: Generate Xcode project
+        run: |
+          xcodegen generate
+
+      - name: Run unit tests on iOS Simulator
+        run: |
+          SIM_DEST=$(xcodebuild -project OriginalGame.xcodeproj -scheme OriginalGame -showdestinations \
+            | grep "platform:iOS Simulator" \
+            | grep -v "Any iOS Simulator" \
+            | head -n 1 \
+            | sed -E 's/.*id:([^,}]+).*/\1/')
+          echo "Using Simulator ID: $SIM_DEST"
+          xcodebuild test \
+            -project OriginalGame.xcodeproj \
+            -scheme OriginalGame \
+            -destination "platform=iOS Simulator,id=$SIM_DEST" \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Build Release ARM64 iOS App
+        run: |
+          xcodebuild build \
+            -project OriginalGame.xcodeproj \
+            -scheme OriginalGame \
+            -configuration Release \
+            -sdk iphoneos \
+            -arch arm64 \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package OriginalGame.tipa for TrollStore
+        run: |
+          chmod +x scripts/build_tipa.sh
+          ./scripts/build_tipa.sh build/Build/Products/Release-iphoneos/OriginalGame.app OriginalGame.tipa
+
+      - name: Upload OriginalGame.tipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OriginalGame-tipa
+          path: OriginalGame.tipa
+          if-no-files-found: error

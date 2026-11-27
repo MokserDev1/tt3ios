@@ -1,0 +1,594 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 配置animation动画播放相关的：动画 -->
+<!-- 同一gesture对应的animation中，拥有condition的先配置 -->
+<!-- 当两个gesture的type相同，但区域存在包含关系，无论condition是否相同，先配置区域小的 -->
+<AnimationConfig>
+	<items>
+		<!-- in default scene, enter, stand, still animation -->
+		<Item>
+			<animation>
+				<type>to_come_on</type>
+				<resName>configs/anims/anim_default_come</resName>
+			</animation>
+		</Item>
+
+		<Item>
+			<animation>
+				<type>default_still</type>
+				<resName>configs/anims/anim_default_still</resName>
+				<friendTypes>[default_still]</friendTypes>
+				<isStillType>true</isStillType>
+			</animation>
+		</Item>
+		<!-- end_in default scene, enter, stand, still animation -->
+
+		<!-- free time -->
+		<Item>
+			<animation>
+				<type>stand</type>
+				<resName>configs/anims/anim_default_stand</resName>
+				<isFreeTime>true</isFreeTime>
+			</animation>
+			<conditionDescs>
+				<ConditionDesc>
+					<type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimsRunnedCondition
+					</type>
+					<data>[3,stand]</data>
+					<isReverseCheck>true</isReverseCheck>
+				</ConditionDesc>
+			</conditionDescs>
+		</Item>
+
+		<Item>
+			<animation>
+				<type>yawn</type>
+				<resName>configs/anims/anim_default_yawn</resName>
+				<isFreeTime>true</isFreeTime>
+				<!-- 没有使用friendTypes为stand，因为当前free time只有一个，而用户只能在free time anim下说话，才有效，但是stand并不是free 
+					time动画 -->
+			</animation>
+			<conditionDescs>
+				<ConditionDesc>
+					<type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimsRunnedCondition
+					</type>
+					<data>[3,stand]</data>
+				</ConditionDesc>
+			</conditionDescs>
+		</Item>
+		<!-- 去掉打呼噜 -->
+		<!-- <Item> <animation> <type>sigh</type> <resName>anim_sigh</resName> 
+			<isFreeTime>true</isFreeTime> </animation> <conditionDescs> <ConditionDesc> 
+			<type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimsRunnedCondition 
+			</type> <data>[1,yawn]</data> </ConditionDesc> </conditionDescs> </Item> -->
+		<!-- end free time -->
+
+		<!-- listen, talk -->
+		<Item>
+			<animation>
+				<type>listen</type>
+				<resName>configs/anims/anim_default_listen</resName>
+				<isRecordType>true</isRecordType>
+			</animation>
+		</Item>
+		<Item>
+			<animation>
+				<type>speak</type>
+				<resName>configs/anims/anim_default_speak</resName>
+				<isTalkType>true</isTalkType>
+			</animation>
+		</Item>
+		<!-- end listen, talk -->
+
+		<!-- 再次激发相同动画，被忽略 -->
+		<!-- <Item> <animation> <type>holding_yoyo</type> <resName>anim_holding_yoyo</resName> 
+			</animation> <gestures> <Gesture> <l>116</l> <t>369</t> <r>351</r> <b>767</b> 
+			<type>move</type> </Gesture> </gestures> <conditionDescs> <ConditionDesc> 
+			<type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimRunningCondition 
+			</type> <data>[holding_yoyo]</data> <isReverseCheck>true</isReverseCheck> 
+			</ConditionDesc> </conditionDescs> </Item> -->
+		<!-- <Item> <animation> <type>holding_nothing</type> <resName>anim_holding_nothing</resName> 
+			</animation> <gestures> <Gesture> <l>116</l> <t>143</t> <r>351</r> <b>223</b> 
+			<type>move</type> </Gesture> </gestures> <conditionDescs> <ConditionDesc> 
+			<type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimRunningCondition 
+			</type> <data>[holding_nothing]</data> <isReverseCheck>true</isReverseCheck> 
+			</ConditionDesc> </conditionDescs> </Item> -->
+
+		<!-- 晕倒后，起身 -->
+		<Item>
+			<animation>
+				<type>climb_up</type>
+				<resName>configs/anims/anim_default_climb_up</resName>
+
+			</animation>
+			<gestures>
+				<Gesture>
+					<l>0</l>
+					<t>0</t>
+					<r>480</r>
+					<b>800</b>
+					<type>all</type>
+				</Gesture>
+			</gestures>
+			<conditionDescs>
+				<ConditionDesc>
+					<type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimsRunnedCondition
+					</type>
+					<data>[1,faint]</data>
+				</ConditionDesc>
+			</conditionDescs>
+		</Item>
+
+		<!-- 点击左脚倒地 -->
+		<Item>
+			<animation>
+				<type>poke_right_feet_fall</type>
+				<resName>configs/anims/anim_default_poke_feet_right_fall</resName>
+				<friendTypes>[faint_pre]</friendTypes>
+			</animation>
+			<gestures>
+				<Gesture>
+					<l>115</l>
+					<t>667</t>
+					<r>239</r>
+					<b>800</b>
+					<type>click</type>
+				</Gesture>
+			</gestures>
+			<conditionDescs>
+				<ConditionDesc>
+					<type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimsRunnedMinTimesCondition
+					</type>
+					<data>[4,2,poke_left_feet,poke_right_feet,poke_left_feet_fall,poke_right_feet_fall]
+					</data>
+					<isPrePass>true</isPrePass>
+				</ConditionDesc>
+				<ConditionDesc>
+					<type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimsRunnedCondition
+					</type>
+					<data>[2,poke_left_feet,poke_right_feet,poke_left_feet_fall,poke_right_feet_fall]
+					</data>
+				</ConditionDesc>
+				<ConditionDesc>
+					<type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimsRunnedCondition
+					</type>
+					<data>[3,poke_left_feet,poke_right_feet,poke_left_feet_fall,poke_right_feet_fall,stand]
+					</data>
+				</ConditionDesc>
+				<ConditionDesc>
+					<type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimsRunnedCondition
+					</type>
+					<data>[4,poke_left_feet,poke_right_feet,poke_left_feet_fall,poke_right_feet_fall,stand]
+					</data>
+				</ConditionDesc>
+				<!-- 貌似这个条件不需要用了，不再限定时间间隔 -->
+				<!-- <ConditionDesc> <type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimsRunnedWithinCertainDurationCondition 
+					</type> <data>[5,2000,poke_left_feet,poke_right_feet,poke_left_feet_fall,poke_right_feet_fall] 
+					</data> </ConditionDesc> -->
+			</conditionDescs>
+		</Item>
+
+		<!-- 点击右脚倒地 -->
+		<Item>
+			<animation>
+				<type>poke_left_feet_fall</type>
+				<resName>configs/anims/anim_default_poke_feet_left_fall</resName>
+				<friendTypes>[faint_pre]</friendTypes>
+			</animation>
+			<gestures>
+				<Gesture>
+					<l>239</l>
+					<t>667</t>
+					<r>364</r>
+					<b>800</b>
+					<type>click</type>
+				</Gesture>
+			</gestures>
+			<conditionDescs>
+				<ConditionDesc>
+					<type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimsRunnedMinTimesCondition
+					</type>
+					<data>[4,2,poke_left_feet,poke_right_feet,poke_left_feet_fall,poke_right_feet_fall]
+					</data>
+					<isPrePass>true</isPrePass>
+				</ConditionDesc>
+				<ConditionDesc>
+					<type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimsRunnedCondition
+					</type>
+					<data>[2,poke_left_feet,poke_right_feet,poke_left_feet_fall,poke_right_feet_fall]
+					</data>
+				</ConditionDesc>
+				<ConditionDesc>
+					<type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimsRunnedCondition
+					</type>
+					<data>[3,poke_left_feet,poke_right_feet,poke_left_feet_fall,poke_right_feet_fall,stand]
+					</data>
+				</ConditionDesc>
+				<ConditionDesc>
+					<type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimsRunnedCondition
+					</type>
+					<data>[4,poke_left_feet,poke_right_feet,poke_left_feet_fall,poke_right_feet_fall,stand]
+					</data>
+				</ConditionDesc>
+				<!-- 貌似这个条件不需要用了，不再限定时间间隔 -->
+				<!-- <ConditionDesc> <type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimsRunnedWithinCertainDurationCondition 
+					</type> <data>[5,2000,poke_left_feet,poke_right_feet,poke_left_feet_fall,poke_right_feet_fall] 
+					</data> </ConditionDesc> -->
+			</conditionDescs>
+		</Item>
+
+		<Item>
+			<animation>
+				<type>faint_pre</type>
+				<resName>configs/anims/anim_default_faint_pre</resName>
+				<friendTypes>[faint]</friendTypes>
+			</animation>
+		</Item>
+
+		<!-- 点击左脚 -->
+		<Item>
+			<animation>
+				<type>poke_right_feet</type>
+				<resName>configs/anims/anim_default_poke_feet_right</resName>
+
+			</animation>
+			<gestures>
+				<Gesture>
+					<l>115</l>
+					<t>667</t>
+					<r>239</r>
+					<b>800</b>
+					<type>click</type>
+				</Gesture>
+			</gestures>
+		</Item>
+
+		<!-- 点击右脚 -->
+		<Item>
+			<animation>
+				<type>poke_left_feet</type>
+				<resName>configs/anims/anim_default_poke_feet_left</resName>
+
+			</animation>
+			<gestures>
+				<Gesture>
+					<l>239</l>
+					<t>667</t>
+					<r>364</r>
+					<b>800</b>
+					<type>click</type>
+				</Gesture>
+			</gestures>
+		</Item>
+
+		<!-- 倒地后晕倒 -->
+		<Item>
+			<animation>
+				<type>faint</type>
+				<resName>configs/anims/anim_default_faint</resName>
+				<friendTypes>[faint]</friendTypes>
+			</animation>
+		</Item>
+
+		<!-- 脸部动作 -->
+		<Item>
+			<animation>
+				<type>poke_head_right</type>
+				<resName>configs/anims/anim_default_poke_face_right</resName>
+			</animation>
+			<gestures>
+				<Gesture>
+					<l>98</l>
+					<t>306</t>
+					<r>335</r>
+					<b>416</b>
+					<type>left_to_right_move</type>
+				</Gesture>
+			</gestures>
+		</Item>
+
+		<Item>
+			<animation>
+				<type>poke_head_left</type>
+				<resName>configs/anims/anim_default_poke_face_left</resName>
+
+			</animation>
+			<gestures>
+				<Gesture>
+					<l>98</l>
+					<t>306</t>
+					<r>335</r>
+					<b>416</b>
+					<type>right_to_left_move</type>
+				</Gesture>
+			</gestures>
+		</Item>
+
+		<!-- 没有点头倒地的动画 -->
+		<!-- <Item> <animation> <type>poke_head_fall</type> <resName>anim_poke_head_fall</resName> 
+			<friendTypes>[cuckoo,cuckoo_flame]</friendTypes> </animation> <gestures> 
+			<Gesture> <l>98</l> <t>192</t> <r>335</r> <b>416</b> <type>click</type> </Gesture> 
+			</gestures> <conditionDescs> <ConditionDesc> <type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimsRunnedCondition 
+			</type> <data>[2,poke_head_swing]</data> </ConditionDesc> <ConditionDesc> 
+			<type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimsRunnedWithinCertainDurationCondition 
+			</type> <data>[5,2000,poke_head_swing,poke_head_fall]</data> </ConditionDesc> 
+			</conditionDescs> </Item> -->
+		<Item>
+			<animation>
+				<type>poke_head_swing</type>
+				<resName>configs/anims/anim_default_poke_head</resName>
+				<friendTypes>[poke_head_swing_follow]</friendTypes>
+			</animation>
+			<gestures>
+				<Gesture>
+					<l>98</l>
+					<t>192</t>
+					<r>335</r>
+					<b>306</b>
+					<type>click</type>
+				</Gesture>
+			</gestures>
+		</Item>
+
+		<Item>
+			<animation>
+				<type>poke_head_swing_follow</type>
+				<resName>configs/anims/anim_default_poke_head_swing_follow</resName>
+			</animation>
+		</Item>
+
+		<Item>
+			<animation>
+				<type>touch_tummy_pre</type>
+				<resName>configs/anims/anim_default_touch_tummy_pre</resName>
+				<friendTypes>[touch_tummy]</friendTypes>
+			</animation>
+			<gestures>
+				<Gesture>
+					<l>98</l>
+					<t>467</t>
+					<r>335</r>
+					<b>610</b>
+					<type>move</type>
+				</Gesture>
+			</gestures>
+			<conditionDescs>
+				<ConditionDesc>
+					<type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimRunningCondition
+					</type>
+					<data>[touch_tummy_pre]</data>
+					<isReverseCheck>true</isReverseCheck>
+					<isPrePass>true</isPrePass>
+				</ConditionDesc>
+				<ConditionDesc>
+					<type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimRunningCondition
+					</type>
+					<data>[touch_tummy]</data>
+					<isReverseCheck>true</isReverseCheck>
+					<isPrePass>true</isPrePass>
+				</ConditionDesc>
+				<ConditionDesc>
+					<type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimRunningCondition
+					</type>
+					<data>[touch_tummy_post]</data>
+					<isReverseCheck>true</isReverseCheck>
+					<isPrePass>true</isPrePass>
+				</ConditionDesc>
+			</conditionDescs>
+		</Item>
+
+		<Item>
+			<animation>
+				<type>touch_tummy</type>
+				<resName>configs/anims/anim_default_touch_tummy</resName>
+				<friendTypes>[touch_tummy_post]</friendTypes>
+			</animation>
+			<gestures>
+				<Gesture>
+					<l>98</l>
+					<t>467</t>
+					<r>335</r>
+					<b>610</b>
+					<type>move</type>
+				</Gesture>
+			</gestures>
+			<conditionDescs>
+				<ConditionDesc>
+					<type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimRunningCondition
+					</type>
+					<data>[touch_tummy]</data>
+					<isReverseCheck>true</isReverseCheck>
+				</ConditionDesc>
+			</conditionDescs>
+		</Item>
+
+		<Item>
+			<animation>
+				<type>touch_tummy_post</type>
+				<resName>configs/anims/anim_default_touch_tummy_post</resName>
+			</animation>
+		</Item>
+
+		<!-- <Item> <animation> <type>cuckoo</type> <resName>anim_cuckoo</resName> 
+			<friendTypes>[water]</friendTypes> </animation> </Item> <Item> <animation> 
+			<type>cuckoo_flame</type> <resName>anim_cuckoo_flame</resName> <friendTypes>[water]</friendTypes> 
+			</animation> </Item> <Item> <animation> <type>water</type> <resName>anim_water</resName> 
+			</animation> </Item> -->
+
+		<!-- 全局点击吗，配置在最后 -->
+
+		<!-- milk animation -->
+		<!-- 注意：theme没有设置 -->
+		<Item>
+			<animation>
+				<type>milk_startup</type>
+				<resName>configs/anims/anim_milk_show_milk</resName>
+				<theme>milk</theme>
+			</animation>
+		</Item>
+
+		<Item>
+			<animation>
+				<type>milk_drink</type>
+				<resName>configs/anims/anim_milk_drink</resName>
+				<theme>milk</theme>
+			</animation>
+		</Item>
+
+		<Item>
+			<animation>
+				<type>milk_short_burp</type>
+				<resName>configs/anims/anim_milk_burp</resName>
+				<theme>milk</theme>
+			</animation>
+		</Item>
+
+		<Item>
+			<animation>
+				<type>milk_after_burp</type>
+				<resName>configs/anims/anim_milk_after_burp</resName>
+				<theme>milk</theme>
+			</animation>
+		</Item>
+
+		<Item>
+			<animation>
+				<type>milk_game_win</type>
+				<resName>configs/anims/anim_milk_game_win</resName>
+				<theme>milk</theme>
+			</animation>
+		</Item>
+
+		<Item>
+			<animation>
+				<type>milk_game_lose</type>
+				<resName>configs/anims/anim_milk_game_lose</resName>
+				<theme>milk</theme>
+			</animation>
+		</Item>
+
+
+		<!-- 不要still，为了不进场，为了不频繁的进行绘制，因为冒出气泡也将消耗UI线程 <Item> <animation> <type>milk_still</type> 
+			<resName>anim_milk_still</resName> <theme>milk</theme> <friendTypes>[milk_still]</friendTypes> 
+			<isStillType>true</isStillType> </animation> </Item> -->
+		<!-- end milk animation -->
+
+		<!-- study animation -->
+		<!-- <Item> <animation> <type>study_still</type> <resName>anim_study_still</resName> 
+			<theme>study</theme> <friendTypes>[study_still]</friendTypes> <isStillType>true</isStillType> 
+			</animation> </Item> -->
+
+		<Item>
+			<animation>
+				<type>study_startup</type>
+				<resName>configs/anims/anim_study_start</resName>
+				<theme>study</theme>
+			</animation>
+		</Item>
+		<Item>
+			<animation>
+				<type>study_good_bye</type>
+				<resName>configs/anims/anim_study_good_bye</resName>
+				<theme>study</theme>
+			</animation>
+		</Item>
+		<Item>
+			<animation>
+				<type>study_yes</type>
+				<resName>configs/anims/anim_study_yes</resName>
+				<theme>study</theme>
+			</animation>
+		</Item>
+		<Item>
+			<animation>
+				<type>study_no</type>
+				<resName>configs/anims/anim_study_no</resName>
+				<theme>study</theme>
+			</animation>
+		</Item>
+
+		<Item>
+			<animation>
+				<type>study_win</type>
+				<resName>configs/anims/anim_study_game_win</resName>
+				<theme>study</theme>
+			</animation>
+		</Item>
+
+		<Item>
+			<animation>
+				<type>study_lose</type>
+				<resName>configs/anims/anim_study_game_lose</resName>
+				<theme>study</theme>
+			</animation>
+		</Item>
+
+		<Item>
+			<animation>
+				<type>study_sad</type>
+				<resName>configs/anims/anim_study_nothing</resName>
+				<theme>study</theme>
+			</animation>
+		</Item>
+		<!-- end study animation -->
+
+		<!-- dance animation -->
+		<Item>
+			<animation>
+				<type>dance_dance1</type>
+				<resName>configs/anims/anim_dance_dance1</resName>
+				<theme>dance</theme>
+			</animation>
+			<gestures>
+				<Gesture>
+					<l>108</l>
+					<t>126</t>
+					<r>338</r>
+					<b>699</b>
+					<type>click</type>
+				</Gesture>
+			</gestures>
+			<conditionDescs>
+				<ConditionDesc>
+					<type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimsRunnedWithoutNumConstraintCondition
+					</type>
+					<data>[dance_breath,dance_dance2]</data>
+				</ConditionDesc>
+			</conditionDescs>
+		</Item>
+		
+		<Item>
+			<animation>
+				<type>dance_dance2</type>
+				<resName>configs/anims/anim_dance_dance2</resName>
+				<theme>dance</theme>
+			</animation>
+			<gestures>
+				<Gesture>
+					<l>108</l>
+					<t>126</t>
+					<r>338</r>
+					<b>699</b>
+					<type>click</type>
+				</Gesture>
+			</gestures>
+			<conditionDescs>
+				<ConditionDesc>
+					<type>com.oooo3d.talkingtom.animation.condition.LastCertainAnimsRunnedWithoutNumConstraintCondition
+					</type>
+					<data>[dance_breath,dance_dance1]</data>
+				</ConditionDesc>
+			</conditionDescs>
+		</Item>
+
+		<Item>
+			<animation>
+				<type>dance_breath</type>
+				<resName>configs/anims/anim_dance_breath</resName>
+				<theme>dance</theme>
+				<isFreeTime>true</isFreeTime>
+			</animation>
+		</Item>
+		<!-- end dance animation -->
+
+	</items>
+</AnimationConfig>

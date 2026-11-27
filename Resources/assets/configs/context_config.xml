@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContextConfig>
+	<baseWidth>480</baseWidth>
+	<baseHeight>800</baseHeight>
+	
+	<youmiAppId>5f74741d4314a710</youmiAppId>
+	<youmiAppSec>3df73ceeb5164e11</youmiAppSec>
+</ContextConfig>

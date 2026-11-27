@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ControlConfig>
+	<items>
+		<Item>
+			<resName>imgs/milk_after_burp/after_burp_000</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/milk_after_burp/after_burp_001</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/milk_after_burp/after_burp_002</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/milk_after_burp/after_burp_003</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/milk_after_burp/after_burp_004</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/milk_after_burp/after_burp_005</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/milk_after_burp/after_burp_006</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/milk_after_burp/after_burp_007</resName>
+			<duration>100</duration>
+		</Item>
+	</items>
+</ControlConfig>

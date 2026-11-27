@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ControlConfig>
+	<items>
+		<Item>
+			<resName>imgs/default_climb_up/climb_up_000</resName>
+			<duration>100</duration>
+			<isUncontrollable>true</isUncontrollable>
+		</Item>
+		<Item>
+			<resName>imgs/default_climb_up/climb_up_001</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/default_climb_up/climb_up_002</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/default_climb_up/climb_up_003</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/default_climb_up/climb_up_004</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/default_climb_up/climb_up_005</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/default_climb_up/climb_up_006</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/default_climb_up/climb_up_007</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/default_climb_up/climb_up_008</resName>
+			<duration>100</duration>
+		</Item>
+	</items>
+</ControlConfig>

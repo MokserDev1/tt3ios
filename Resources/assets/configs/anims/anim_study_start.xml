@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ControlConfig>
+	<items>
+		<Item>
+			<resName>imgs/study_start/study_000</resName>
+			<duration>100</duration>
+			<audioResName>audios/study_start</audioResName>
+		</Item>
+		<Item>
+			<resName>imgs/study_start/study_001</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/study_start/study_002</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/study_start/study_003</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/study_start/study_004</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/study_start/study_005</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/study_start/study_006</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/study_start/study_007</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/study_start/study_008</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/study_start/study_009</resName>
+			<duration>100</duration>
+		</Item>
+	</items>
+</ControlConfig>

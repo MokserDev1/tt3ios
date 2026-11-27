@@ -1,0 +1,10 @@
+# Ignore original APK and build artifacts
+*.apk
+build/
+DerivedData/
+.DS_Store
+*.tipa
+*.ipa
+*.xcodeproj/
+.swiftpm/
+.build/

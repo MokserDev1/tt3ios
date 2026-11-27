@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 配置study相关的 -->
+<FunctionConfig>	<items>
+		<Item>
+			<type>study</type>
+			<functionClass>com.oooo3d.talkingtom.function.study.StudyFunction
+			</functionClass>
+		</Item>
+		<Item>
+			<type>milk</type>
+			<functionClass>com.oooo3d.talkingtom.function.milk.MilkFunction
+			</functionClass>
+		</Item>
+	</items>
+</FunctionConfig>

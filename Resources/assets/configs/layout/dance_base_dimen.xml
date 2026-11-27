@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ViewDescs>
+	<descs>
+		<ViewDesc>
+			<id>coreImg</id>
+			<x>0</x>
+			<y>0</y>
+			<width>480</width>
+			<height>800</height>
+		</ViewDesc>		
+		<ViewDesc>
+			<id>home</id>
+			<x>377</x>
+			<y>0</y>
+			<width>88</width>
+			<height>88</height>
+		</ViewDesc>
+	</descs>
+</ViewDescs>

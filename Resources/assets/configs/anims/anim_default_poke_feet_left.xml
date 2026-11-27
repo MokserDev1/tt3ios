@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ControlConfig>
+	<items>
+		<Item>
+			<resName>imgs/default_poke_feet_left/poke_left_feet_002</resName>
+			<duration>100</duration>
+			<audioResName>audios/default_beat_foot_left</audioResName>		
+		</Item>
+		<Item>
+			<resName>imgs/default_poke_feet_left/poke_left_feet_003</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/default_poke_feet_left/poke_left_feet_004</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/default_poke_feet_left/poke_left_feet_005</resName>
+			<duration>100</duration>
+		</Item>
+		<Item>
+			<resName>imgs/default_poke_feet_left/poke_left_feet_005</resName>
+			<duration>100</duration>
+		</Item>
+	</items>
+</ControlConfig>

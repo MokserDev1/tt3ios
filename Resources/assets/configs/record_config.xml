@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 配置study相关的 -->
+<RecordConfig>
+	<versions>
+		<Version>
+			<version>2</version>
+			<low>20</low>
+			<high>40</high>
+			<voiceVolumn>3</voiceVolumn>
+		</Version>
+		<Version>
+			<version>3</version>
+			<low>20</low>
+			<high>40</high>
+			<voiceVolumn>3</voiceVolumn>
+		</Version>
+		<Version>
+			<version>4</version>
+			<low>20</low>
+			<high>40</high>
+			<voiceVolumn>3</voiceVolumn>
+		</Version>
+	</versions>
+	<devices>
+		<Device>
+			<device>u8800pro</device>
+			<low>50</low>
+			<high>60</high>
+			<voiceVolumn>7</voiceVolumn>
+		</Device>
+	</devices>
+
+</RecordConfig>

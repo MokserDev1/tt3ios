@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ViewDescs>
+	<descs>
+		<ViewDesc>
+			<id>captureTransformBg</id>
+			<x>0</x>
+			<y>0</y>
+			<width>480</width>
+			<height>800</height>
+		</ViewDesc>
+		<ViewDesc>
+			<id>photoLargeImg</id>
+			<x>191</x>
+			<y>180</y>
+			<width>98</width>
+			<height>98</height>
+		</ViewDesc>
+		<ViewDesc>
+			<id>transformText</id>
+			<x>0</x>
+			<y>375</y>
+			<width>480</width>
+			<height>29</height>
+		</ViewDesc>
+		<ViewDesc>
+			<id>loadingBg</id>
+			<x>45</x>
+			<y>420</y>
+			<width>390</width>
+			<height>30</height>
+		</ViewDesc>
+		<ViewDesc>
+			<id>loading</id>
+			<x>45</x>
+			<y>420</y>
+			<width>390</width>
+			<height>30</height>
+		</ViewDesc>
+		<ViewDesc>
+			<id>captureTransformClose</id>
+			<x>420</x>
+			<y>0</y>
+			<width>60</width>
+			<height>60</height>
+		</ViewDesc>
+	</descs>
+</ViewDescs>

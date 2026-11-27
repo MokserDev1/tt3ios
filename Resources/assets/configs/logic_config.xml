@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 配置animation动画所对应的逻辑：动画播放之前，播放之后 -->
+<LogicConfig>
+	<items>
+		<Item>
+			<animType>poke_head_swing</animType>
+			<className>
+				com.oooo3d.talkingtom.logic.IncreBloodLogic			</className>
+			<timing>pre</timing>
+			<data>[-2]</data>
+			<isIgnoreWhenPlayCapture>true</isIgnoreWhenPlayCapture>
+		</Item>
+
+		<Item>
+			<animType>poke_head_fall</animType>
+			<className>
+				com.oooo3d.talkingtom.logic.IncreBloodLogic
+			</className>
+			<timing>pre</timing>
+			<data>[-5]</data>
+			<isIgnoreWhenPlayCapture>true</isIgnoreWhenPlayCapture>
+		</Item>
+
+		<Item>
+			<animType>holding_rose</animType>
+			<className>
+				com.oooo3d.talkingtom.logic.IncreBloodLogic
+			</className>
+			<timing>post</timing>
+			<data>[3]</data>
+			<isIgnoreWhenPlayCapture>true</isIgnoreWhenPlayCapture>
+		</Item>
+	</items>
+</LogicConfig>
